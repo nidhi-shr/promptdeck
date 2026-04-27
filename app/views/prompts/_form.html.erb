@@ -1,0 +1,32 @@
+<%= form_with model: prompt, class: "bg-white border rounded p-6 space-y-4" do |f| %>
+  <% if prompt.errors.any? %>
+    <div class="p-3 bg-rose-50 text-rose-800 rounded text-sm">
+      <%= pluralize(prompt.errors.count, "error") %> prevented this prompt from being saved:
+      <ul class="list-disc list-inside mt-1">
+        <% prompt.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :title, class: "w-full border rounded px-3 py-2", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :body, "Prompt body", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_area :body, rows: 10, class: "w-full border rounded px-3 py-2 font-mono text-sm", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :tags, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :tags, placeholder: "comma,separated,tags", class: "w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div class="flex gap-2">
+    <%= f.submit class: "px-4 py-2 bg-slate-900 text-white rounded" %>
+    <%= link_to "Cancel", (prompt.persisted? ? prompt : prompts_path), class: "px-4 py-2 border rounded" %>
+  </div>
+<% end %>

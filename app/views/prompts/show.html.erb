@@ -1,0 +1,69 @@
+<article class="bg-white rounded border p-6 mb-6">
+  <div class="flex items-start justify-between gap-4">
+    <h1 class="text-2xl font-bold"><%= @prompt.title %></h1>
+    <div class="flex gap-2 text-sm">
+      <%= link_to "Edit", edit_prompt_path(@prompt), class: "px-3 py-1.5 border rounded" %>
+      <%= button_to "Delete", @prompt, method: :delete,
+            class: "px-3 py-1.5 border rounded text-rose-700",
+            data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
+
+  <div class="text-xs text-slate-500 mt-2 flex gap-3">
+    <span><%= @prompt.author.display_name %></span>
+    <span><%= @prompt.created_at.to_fs(:long) %></span>
+    <span><%= @prompt.word_count %> words · <%= @prompt.char_count %> chars</span>
+  </div>
+
+  <div class="mt-4 whitespace-pre-wrap text-slate-800">
+    <%= @prompt.body %>
+  </div>
+
+  <% if @prompt.tag_list.any? %>
+    <div class="mt-4 flex gap-2">
+      <% @prompt.tag_list.each do |tag| %>
+        <span class="text-xs px-2 py-0.5 bg-slate-100 rounded">#<%= tag %></span>
+      <% end %>
+    </div>
+  <% end %>
+</article>
+
+<section class="mb-6">
+  <div class="flex items-center justify-between mb-3">
+    <h2 class="text-lg font-semibold">Test with Claude</h2>
+    <%= button_to "Run prompt against Claude", prompt_test_runs_path(@prompt),
+          method: :post,
+          class: "px-3 py-1.5 bg-indigo-700 text-white rounded text-sm" %>
+  </div>
+
+  <%= turbo_stream_from "prompt_#{@prompt.id}_test_runs" %>
+
+  <div id="test_runs" class="space-y-3">
+    <% if @test_runs.any? %>
+      <%= render partial: "prompt_test_runs/run", collection: @test_runs, as: :run %>
+    <% else %>
+      <div class="bg-white border rounded p-4 text-sm text-slate-500 italic">
+        No test runs yet. Click the button above to run this prompt against
+        Claude. Set <code class="px-1 bg-slate-100 rounded">ANTHROPIC_API_KEY</code>
+        in <code class="px-1 bg-slate-100 rounded">.env</code> for live API calls.
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section data-controller="comments" data-comments-prompt-id-value="<%= @prompt.id %>">
+  <h2 class="text-lg font-semibold mb-3">Comments</h2>
+
+  <%= turbo_stream_from "prompt_#{@prompt.id}_comments" %>
+
+  <div id="comments" class="space-y-3 mb-4">
+    <%= render @comments %>
+  </div>
+
+  <%= form_with model: [@prompt, @comment], data: { controller: "comment-form" } do |f| %>
+    <%= f.text_area :body, rows: 3, placeholder: "Add a comment…",
+          class: "w-full border rounded px-3 py-2 bg-white" %>
+    <%= f.submit "Post comment",
+          class: "mt-2 px-3 py-1.5 bg-slate-900 text-white rounded text-sm" %>
+  <% end %>
+</section>

@@ -1,0 +1,7 @@
+<div id="<%= dom_id(comment) %>" class="bg-white border rounded p-3">
+  <div class="text-xs text-slate-500 mb-1 flex gap-3">
+    <span class="font-medium text-slate-700"><%= comment.author.display_name %></span>
+    <span><%= time_ago_in_words(comment.created_at) %> ago</span>
+  </div>
+  <div class="whitespace-pre-wrap text-sm text-slate-800"><%= comment.body %></div>
+</div>

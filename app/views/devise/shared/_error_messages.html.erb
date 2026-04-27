@@ -1,0 +1,10 @@
+<% if resource.errors.any? %>
+  <div class="p-3 bg-rose-50 text-rose-800 rounded text-sm">
+    <%= pluralize(resource.errors.count, "error") %> prevented this from being saved:
+    <ul class="list-disc list-inside mt-1">
+      <% resource.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

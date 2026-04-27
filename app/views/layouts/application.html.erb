@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PromptDeck</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen">
+    <header class="border-b bg-white">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+        <%= link_to "PromptDeck", root_path, class: "font-bold text-lg text-slate-800" %>
+        <nav class="flex items-center gap-3 text-sm">
+          <% if user_signed_in? %>
+            <span class="text-slate-500"><%= current_user.display_name %></span>
+            <%= link_to "New prompt", new_prompt_path, class: "px-3 py-1.5 bg-slate-900 text-white rounded" %>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "text-slate-500" %>
+          <% else %>
+            <%= link_to "Sign in", new_user_session_path, class: "text-slate-700" %>
+            <%= link_to "Sign up", new_user_registration_path, class: "px-3 py-1.5 bg-slate-900 text-white rounded" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-6">
+      <% if notice %>
+        <div class="mb-4 p-3 rounded bg-emerald-50 text-emerald-800 text-sm"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="mb-4 p-3 rounded bg-rose-50 text-rose-800 text-sm"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

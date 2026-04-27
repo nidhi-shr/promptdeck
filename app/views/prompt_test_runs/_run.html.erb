@@ -1,0 +1,36 @@
+<div id="<%= dom_id(run) %>" class="bg-white border rounded p-4">
+  <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2 text-xs">
+      <% case run.status
+         when "pending" %>
+        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">Queued…</span>
+      <% when "running" %>
+        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Running…</span>
+      <% when "completed" %>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Completed</span>
+      <% when "failed" %>
+        <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800">Failed</span>
+      <% end %>
+      <span class="text-slate-500"><%= run.model %></span>
+      <span class="text-slate-500"><%= run.user.display_name %></span>
+      <span class="text-slate-500"><%= time_ago_in_words(run.created_at) %> ago</span>
+      <% if run.duration_ms.to_i > 0 %>
+        <span class="text-slate-500"><%= run.duration_ms %> ms</span>
+      <% end %>
+    </div>
+  </div>
+
+  <% if run.succeeded? %>
+    <div class="whitespace-pre-wrap text-sm text-slate-800 bg-slate-50 p-3 rounded">
+      <%= run.response_text %>
+    </div>
+  <% elsif run.failed? %>
+    <div class="text-sm text-rose-700 bg-rose-50 p-3 rounded">
+      <%= run.error_message %>
+    </div>
+  <% else %>
+    <div class="text-sm text-slate-500 italic">
+      Waiting for Claude…
+    </div>
+  <% end %>
+</div>
